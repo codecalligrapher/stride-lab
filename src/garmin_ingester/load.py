@@ -24,7 +24,11 @@ def upsert(conn, table, records):
     if not records:
         return
     key, extract = SPECS[table]
-    rows = [{**extract(r), "payload": Jsonb(r)} for r in records]
+    rows = [
+        {**cols, "payload": Jsonb(r)}
+        for r in records
+        if r and (cols := extract(r))[key] is not None
+    ]
     cols = list(rows[0])
     q = sql.SQL(
         "INSERT INTO raw.{t} ({c}) VALUES ({v}) "
