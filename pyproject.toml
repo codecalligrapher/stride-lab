@@ -1,27 +1,18 @@
 [project]
 name = "garmin-ingester"
 version = "0.1.0"
-description = "Add your description here"
+description = "A self-hosted fitness dashboard that pulls activities, sleep, HRV and body metrics from the official Garmin Personal API into Postgres. It runs on a single-node Kubernetes homelab (k3s) managed with Flux."
 readme = "README.md"
-authors = [
-    { name = "codecalligrapher", email = "a.aadi380@gmail.com" }
-]
+authors = [{ name = "codecalligrapher", email = "a.aadi380@gmail.com" }]
 requires-python = ">=3.14"
-dependencies = [
-    "dotenv>=0.9.9",
-    "httpx>=0.29.0",
-]
+dependencies = ["dotenv>=0.9.9", "httpx>=0.29.0", "psycopg>=3.3.10"]
 
 [project.scripts]
-garmin-ingester = "garmin_ingester:main"
+garmin-ingester = "garmin_ingester:__main__.main"
 
 [build-system]
 requires = ["uv_build>=0.12.8,<0.13.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
-dev = [
-    "black>=26.10.1",
-    "pytest>=9.2.0",
-    "ruff>=0.17.6",
-]
+dev = ["black>=26.10.1", "pytest>=9.2.0", "ruff>=0.17.6"]
